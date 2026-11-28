@@ -1,0 +1,62 @@
+---
+import Icon from './Icon.astro';
+import { closedDaysLabel, describeSchedule } from '../lib/schedule';
+
+const scheduleNote = [describeSchedule(), closedDaysLabel()].filter(Boolean).join(' · ');
+---
+<aside class="cart" id="cart" aria-hidden="true" aria-label="Carrito">
+  <div class="cart__backdrop" data-cart-close></div>
+
+  <div class="cart__panel" role="dialog" aria-modal="true" aria-labelledby="cart-title" data-lenis-prevent>
+    <header class="cart__head">
+      <h2 id="cart-title">Tu pedido</h2>
+      <button class="cart__close" type="button" data-cart-close aria-label="Cerrar carrito"><Icon name="close" /></button>
+    </header>
+
+    <ul class="cart__items" id="cart-items"></ul>
+    <p class="cart__empty" id="cart-empty">Tu carrito está vacío. Agrega algo rico desde la tienda.</p>
+
+    <form class="checkout" id="checkout" novalidate>
+      <div class="checkout__total"><span>Subtotal</span><strong id="cart-subtotal">S/ 0</strong></div>
+
+      <div class="segmented" role="radiogroup" aria-label="Tipo de entrega">
+        <label><input type="radio" name="delivery" value="Recojo en tienda" checked /><span>Recojo en tienda</span></label>
+        <label><input type="radio" name="delivery" value="Delivery" /><span>Delivery</span></label>
+      </div>
+
+      <label class="field">Nombre<input name="customer" required autocomplete="name" /></label>
+      <label class="field" id="address-field" hidden>Dirección y distrito<input name="address" autocomplete="street-address" /></label>
+
+      <div class="when">
+        <div class="picker" id="pick-date">
+          <span class="field__label">¿Qué día?</span>
+          <button type="button" class="picker__trigger" aria-haspopup="dialog" aria-expanded="false">
+            <Icon name="calendar" /><span id="pick-date-label">Elige el día</span><i aria-hidden="true"></i>
+          </button>
+          <div class="picker__pop calendar" id="pick-calendar" hidden></div>
+        </div>
+        <div class="picker" id="pick-time">
+          <span class="field__label">¿A qué hora?</span>
+          <button type="button" class="picker__trigger" aria-haspopup="listbox" aria-expanded="false">
+            <Icon name="clock" /><span id="pick-time-label">Elige la hora</span><i aria-hidden="true"></i>
+          </button>
+          <div class="picker__pop hours" id="pick-hours" role="listbox" hidden></div>
+        </div>
+        <input type="hidden" name="date" id="order-date" required />
+        <input type="hidden" name="time" id="order-time" required />
+        <small class="when__note">{scheduleNote}</small>
+      </div>
+
+      <label class="field">Nota (opcional)<input name="note" placeholder="Ej.: escribir Feliz cumple, Ana" /></label>
+
+      <button class="btn btn--whatsapp btn--block" type="submit"><Icon name="whatsapp" />Enviar pedido por WhatsApp</button>
+      <small class="checkout__hint">Te confirmamos disponibilidad y el costo de delivery por WhatsApp.</small>
+    </form>
+  </div>
+</aside>
+
+<button class="cart-fab" id="cart-fab" type="button" data-cart-open aria-label="Ver carrito">
+  <Icon name="cart" /><b data-cart-count>0</b><span id="cart-fab-total">S/ 0</span>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>

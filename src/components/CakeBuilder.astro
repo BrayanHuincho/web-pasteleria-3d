@@ -1,0 +1,62 @@
+---
+import { cakeBuilder as b } from '../data/builder';
+import { money } from '../lib/format';
+
+const extra = (price: number) => (price > 0 ? `+${money(price)}` : '');
+---
+<section class="builder wrap" id="arma">
+  <div class="builder__intro">
+    <h2 class="title-xl">Arma tu torta</h2>
+    <p>Elige cada detalle. El precio se actualiza mientras eliges.</p>
+
+    <aside class="ticket" aria-label="Resumen de tu torta">
+      <header class="ticket__head"><span>Tu torta</span><small>Pedido personalizado</small></header>
+      <dl class="ticket__rows" id="builder-summary"></dl>
+      <div class="ticket__total"><span>Total</span><strong data-builder-total aria-live="polite"></strong></div>
+      <button class="btn btn--berry btn--block" type="button" data-builder-add>Agregar al carrito</button>
+    </aside>
+  </div>
+
+  <form class="builder__form" id="builder">
+    <fieldset>
+      <legend><b>1</b>Tamaño</legend>
+      <div class="options">
+        {b.sizes.map((o, i) => (
+          <label class="option"><input type="radio" name="size" value={o.name} data-price={o.price} checked={i === b.defaultSize} /><span>{o.name}<small>{money(o.price)}</small></span></label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><b>2</b>Sabor del bizcocho</legend>
+      <div class="options">
+        {b.flavors.map((o, i) => (
+          <label class="option"><input type="radio" name="flavor" value={o.name} data-price="0" checked={i === 0} /><span><em class="swatch" style={`--swatch:${o.swatch}`}></em>{o.name}</span></label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><b>3</b>Relleno</legend>
+      <div class="options">
+        {b.fillings.map((o, i) => (
+          <label class="option"><input type="radio" name="filling" value={o.name} data-price={o.price} checked={i === 0} /><span>{o.name}{o.price > 0 && <small>{extra(o.price)}</small>}</span></label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><b>4</b>Decoración <small>puedes elegir varias</small></legend>
+      <div class="options">
+        {b.toppings.map((o) => (
+          <label class="option"><input type="checkbox" name="topping" value={o.name} data-price={o.price} /><span>{o.name}<small>{extra(o.price) || 'gratis'}</small></span></label>
+        ))}
+      </div>
+    </fieldset>
+  </form>
+
+  <div class="builder-bar" id="builder-bar">
+    <div><small>Tu torta</small><strong data-builder-total></strong></div>
+    <button class="btn btn--berry" type="button" data-builder-add>Agregar</button>
+  </div>
+</section>

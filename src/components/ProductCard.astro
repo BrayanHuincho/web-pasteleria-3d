@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+import { money } from '../lib/format';
+import type { Product } from '../lib/types';
+
+interface Props { product: Product }
+const { product: p } = Astro.props;
+const searchText = `${p.name} ${p.description} ${p.category}`.toLowerCase();
+---
+<article
+  class="product"
+  data-id={p.id}
+  data-name={p.name}
+  data-price={p.price}
+  data-unit={p.unit}
+  data-image={p.image}
+  data-category={p.category}
+  data-search={searchText}
+>
+  <div class="product__media">
+    <img src={p.image} alt={p.name} loading="lazy" width="600" height="600" />
+    {p.tag && <span class="product__tag">{p.tag}</span>}
+  </div>
+  <div class="product__body">
+    <h3 class="product__name">{p.name}</h3>
+    <p class="product__desc">{p.description}</p>
+    <div class="product__foot">
+      <div class="product__price"><strong>{money(p.price)}</strong><small>{p.unit}</small></div>
+      <button class="product__add" type="button" aria-label={`Agregar ${p.name} al carrito`}>
+        <span>Agregar</span><Icon name="plus" />
+      </button>
+      <div class="product__stepper" role="group" aria-label={`Cantidad de ${p.name}`}>
+        <button type="button" data-action="dec" aria-label="Quitar uno">−</button>
+        <span class="product__qty" aria-live="polite">0</span>
+        <button type="button" data-action="inc" aria-label="Agregar uno">+</button>
+      </div>
+    </div>
+  </div>
+</article>

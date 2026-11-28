@@ -1,0 +1,23 @@
+---
+import { business } from '../config/business';
+import { storeInfo } from '../data/content';
+import { whatsappLink } from '../lib/whatsapp';
+
+const year = new Date().getFullYear();
+---
+<section class="contact" id="contacto">
+  <div class="wrap contact__grid">
+    <div>
+      <h2 data-reveal-title>¿Algo especial en mente?</h2>
+      <p class="contact__lead">Tortas temáticas, mesas de postres y pedidos para empresas. Escríbenos y lo diseñamos contigo.</p>
+      <a class="btn btn--cream" href={whatsappLink('Hola, quiero cotizar un pedido especial.')} target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+    <dl class="contact__info">
+      {storeInfo.map((i) => <div><dt>{i.label}</dt><dd>{i.value}</dd></div>)}
+    </dl>
+  </div>
+  <footer class="wrap footer">
+    <span>© {year} {business.name} · {business.tagline} en {business.city.split(',')[0]}</span>
+    <span>Diseñado y desarrollado por <a href={business.credits.href} class="footer__credit">{business.credits.by}</a></span>
+  </footer>
+</section>

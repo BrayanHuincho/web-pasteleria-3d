@@ -1,0 +1,20 @@
+---
+import { processSteps } from '../data/content';
+---
+<section class="process" id="proceso">
+  <div class="wrap process__grid">
+    <header class="process__intro">
+      <h2 data-reveal-title>Del horno a tu mesa</h2>
+      <p>Sin congelados ni atajos. Así llega tu pedido.</p>
+    </header>
+    <ol class="steps">
+      {processSteps.map((step, i) => (
+        <li class="step">
+          <span class="step__number">{String(i + 1).padStart(2, '0')}</span>
+          <div><h3>{step.title}</h3><p>{step.text}</p></div>
+          <span class="step__when">{step.when}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

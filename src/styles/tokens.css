@@ -1,0 +1,26 @@
+:root {
+  --cream: #fbf1e6;
+  --cream-2: #f4e2cf;
+  --choco: #3a2118;
+  --choco-2: #6b4433;
+  --berry: #d6455d;
+  --berry-2: #b8304a;
+  --pistachio: #9cb67a;
+  --whatsapp: #1fa855;
+  --whatsapp-2: #178a45;
+  --white: #fff;
+  --line: rgba(58, 33, 24, .14);
+  --shadow-soft: 0 24px 40px -22px rgba(58, 33, 24, .35);
+  --shadow-pop: 0 24px 50px -20px rgba(58, 33, 24, .45);
+
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Manrope', system-ui, sans-serif;
+
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --nav-h: 78px;
+  --gutter: 40px;
+}
+
+@media (max-width: 860px) {
+  :root { --nav-h: 66px; --gutter: 32px; }
+}

@@ -1,0 +1,20 @@
+---
+import { cakeLayers } from '../data/content';
+---
+<section class="layers" id="capas">
+  <div class="layers__pin wrap">
+    <header class="layers__title">
+      <h2 data-reveal-title>Capa por capa</h2>
+      <p>Así se arma nuestra torta de la casa.</p>
+    </header>
+    <ol class="layers__list">
+      {cakeLayers.map((layer, i) => (
+        <li class="layers__item">
+          <b>{String(i + 1).padStart(2, '0')}</b>
+          <h3>{layer.name}</h3>
+          <p>{layer.note}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

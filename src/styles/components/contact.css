@@ -1,0 +1,17 @@
+.contact { position: relative; z-index: 3; padding: 80px 0 28px; background: var(--berry); color: var(--white); }
+.contact__grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items: center; }
+.contact h2 { font-size: clamp(40px, 4.8vw, 72px); }
+.contact__lead { max-width: 36ch; margin-top: 22px; font-size: 18px; line-height: 1.55; opacity: .9; }
+.contact .btn--cream { margin-top: 30px; }
+.contact__info { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; font-size: 15px; }
+.contact__info dt { margin-bottom: 4px; font-family: var(--serif); font-size: 20px; font-weight: 700; }
+
+.footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-top: 60px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .3); font-size: 14px; }
+.footer__credit { font-weight: 700; border-bottom: 1.5px solid currentColor; }
+
+@media (max-width: 900px) {
+  .contact { padding: 64px 0 24px; }
+  .contact__grid { grid-template-columns: 1fr; gap: 28px; }
+  .contact__info { font-size: 14px; }
+  .footer { flex-direction: column; margin-top: 40px; }
+}

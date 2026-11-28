@@ -1,0 +1,21 @@
+---
+import { business } from '../config/business';
+import { products } from '../data/catalog';
+---
+<section class="hero wrap">
+  <div class="hero__text">
+    <h1 class="hero__title">Tortas y postres hechos a mano <em>cada mañana</em></h1>
+    <p class="hero__lead">
+      {business.tagline} en {business.city.split(',')[0]}. Elige en la tienda, arma tu carrito y envíanos el pedido por WhatsApp en un clic.
+    </p>
+    <div class="hero__actions">
+      <a href="#tienda" class="btn btn--berry">Ir a la tienda</a>
+      <a href="#arma" class="btn btn--outline">Arma tu torta</a>
+    </div>
+    <dl class="hero__facts">
+      <div><dt>{business.schedule.leadHours} h</dt><dd>de preparación</dd></div>
+      <div><dt>{products.length}</dt><dd>productos en tienda</dd></div>
+      <div><dt>100 %</dt><dd>hecho a mano</dd></div>
+    </dl>
+  </div>
+</section>

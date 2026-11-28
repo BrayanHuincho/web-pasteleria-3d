@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+import ProductCard from './ProductCard.astro';
+import { categories, countByCategory, products } from '../data/catalog';
+
+const tabs = [{ label: 'Todo', count: products.length }, ...categories.map((c) => ({ label: c, count: countByCategory(c) }))];
+---
+<section class="shop wrap" id="tienda">
+  <header class="shop__head">
+    <h2 class="title-xl">La tienda</h2>
+    <label class="search">
+      <Icon name="search" />
+      <input id="shop-search" type="search" placeholder="Buscar: chocolate, macarons..." aria-label="Buscar productos" />
+    </label>
+  </header>
+
+  <div class="tabs" role="group" aria-label="Categorías">
+    {tabs.map((t, i) => (
+      <button class="tab" type="button" data-category={t.label} aria-pressed={i === 0 ? 'true' : 'false'}>
+        <span>{t.label}</span><i>{t.count}</i>
+      </button>
+    ))}
+  </div>
+
+  <div class="product-grid">
+    {products.map((product) => <ProductCard product={product} />)}
+  </div>
+  <p class="shop__empty" id="shop-empty" hidden>No encontramos ese producto. Prueba con otra palabra.</p>
+</section>

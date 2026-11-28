@@ -1,0 +1,13 @@
+.faq { position: relative; z-index: 3; display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; padding: 120px 0; }
+.faq details { padding: 22px 0; border-bottom: 1px solid var(--line); }
+.faq summary { display: flex; justify-content: space-between; gap: 20px; list-style: none; cursor: pointer; font-family: var(--serif); font-size: 23px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; font-family: var(--sans); color: var(--berry); transition: transform .4s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { max-width: 56ch; margin-top: 12px; line-height: 1.6; color: var(--choco-2); }
+
+@media (max-width: 900px) {
+  .faq { grid-template-columns: 1fr; gap: 20px; padding: 80px 0; }
+  .faq .title-xl { font-size: 46px; }
+  .faq summary { font-size: 19px; }
+}
