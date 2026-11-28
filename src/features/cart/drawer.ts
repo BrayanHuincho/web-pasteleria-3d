@@ -6,7 +6,7 @@ import type { CartItem } from '../../lib/types';
 
 const itemTemplate = (item: CartItem) => `
   <li class="cart-item" data-id="${escapeHtml(item.id)}">
-    <img class="cart-item__img" src="${escapeHtml(item.image)}" alt="" />
+    <img class="cart-item__img" src="${escapeHtml(item.image)}" alt="" width="64" height="64" loading="lazy" decoding="async" />
     <div>
       <h4 class="cart-item__name">${escapeHtml(item.name)}</h4>
       <small class="cart-item__meta">${escapeHtml(item.unit)} · ${money(item.price)}</small>
@@ -39,9 +39,15 @@ export const initCartDrawer = () => {
     if (open) qs<HTMLButtonElement>('.cart__close', drawer).focus({ preventScroll: true });
   };
 
+  let fabQueued = false;
   const updateFab = () => {
-    const nearEnd = scrollY + innerHeight > document.body.scrollHeight - 140;
-    fab.classList.toggle('is-visible', cart.count > 0 && scrollY > innerHeight * 0.6 && !nearEnd);
+    if (fabQueued) return;
+    fabQueued = true;
+    requestAnimationFrame(() => {
+      fabQueued = false;
+      const nearEnd = scrollY + innerHeight > document.documentElement.scrollHeight - 140;
+      fab.classList.toggle('is-visible', cart.count > 0 && scrollY > innerHeight * 0.6 && !nearEnd);
+    });
   };
 
   cart.subscribe((items) => {

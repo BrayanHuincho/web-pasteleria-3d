@@ -1,5 +1,6 @@
-.site-nav { position: fixed; inset: 0 0 auto; z-index: 10; transition: background .4s, box-shadow .4s; }
-.site-nav.is-solid { background: rgba(251, 241, 230, .88); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+.site-nav { position: fixed; inset: 0 0 auto; z-index: 10; transition: background-color .4s; }
+.site-nav.is-solid { background: rgba(251, 241, 230, .96); box-shadow: 0 1px 0 var(--line); }
+@media (hover: hover) and (min-width: 901px) { .site-nav.is-solid { background: rgba(251, 241, 230, .88); backdrop-filter: blur(10px); } }
 .site-nav__inner { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
 .site-nav__links { display: flex; gap: 34px; font-weight: 500; font-size: 15px; }

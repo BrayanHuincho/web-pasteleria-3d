@@ -28,8 +28,8 @@ const buildTopping = () => {
   const top = new THREE.Group();
   const surface = TOP_HEIGHT / 2;
 
-  const glaze = new THREE.Mesh(new THREE.CylinderGeometry(RADIUS + 0.04, RADIUS + 0.04, TOP_HEIGHT, 96), materials.glaze);
-  const lip = new THREE.Mesh(new THREE.TorusGeometry(RADIUS + 0.02, 0.06, 16, 120), materials.glaze);
+  const glaze = new THREE.Mesh(new THREE.CylinderGeometry(RADIUS + 0.04, RADIUS + 0.04, TOP_HEIGHT, 64), materials.glaze);
+  const lip = new THREE.Mesh(new THREE.TorusGeometry(RADIUS + 0.02, 0.06, 12, 72), materials.glaze);
   lip.rotation.x = Math.PI / 2;
   lip.position.y = surface;
   glaze.castShadow = true;
@@ -89,7 +89,7 @@ const buildTopping = () => {
 
 const buildStand = () => {
   const stand = new THREE.Group();
-  const plate = new THREE.Mesh(new THREE.CylinderGeometry(2.7, 2.5, 0.1, 96), materials.porcelain);
+  const plate = new THREE.Mesh(new THREE.CylinderGeometry(2.7, 2.5, 0.1, 64), materials.porcelain);
   plate.position.y = 0.05;
   plate.castShadow = plate.receiveShadow = true;
   const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.9, 0.9, 64), materials.porcelain);
@@ -108,7 +108,7 @@ export const createCake = () => {
 
   let y = 0.12;
   for (const { height, material } of LAYERS) {
-    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(RADIUS, RADIUS, height, 96), material);
+    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(RADIUS, RADIUS, height, 64), material);
     mesh.position.y = y + height / 2;
     mesh.castShadow = mesh.receiveShadow = true;
     group.add(mesh);

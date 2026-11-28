@@ -7,7 +7,11 @@ export const initNavigation = () => {
   const toggle = qs('#menu-toggle');
   const menu = qs('#mobile-menu');
 
-  const syncNav = () => nav.classList.toggle('is-solid', scrollY > 30);
+  let solid: boolean | undefined;
+  const syncNav = () => {
+    const next = scrollY > 30;
+    if (next !== solid) nav.classList.toggle('is-solid', (solid = next));
+  };
   addEventListener('scroll', syncNav, { passive: true });
   syncNav();
 
@@ -26,9 +30,9 @@ export const initToast = () => {
   const toast = qs('#toast');
   let timer: number | undefined;
   cart.onAdd((item) => {
-    toast.textContent = `${item.name} agregado`;
+    toast.textContent = `${item.name} agregado al carrito`;
     toast.classList.add('is-visible');
     clearTimeout(timer);
-    timer = window.setTimeout(() => toast.classList.remove('is-visible'), 1800);
+    timer = window.setTimeout(() => toast.classList.remove('is-visible'), 2400);
   });
 };

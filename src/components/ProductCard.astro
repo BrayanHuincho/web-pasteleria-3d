@@ -18,7 +18,7 @@ const searchText = `${p.name} ${p.description} ${p.category}`.toLowerCase();
   data-search={searchText}
 >
   <div class="product__media">
-    <img src={p.image} alt={p.name} loading="lazy" width="600" height="600" />
+    <img src={p.image} alt={p.name} loading="lazy" decoding="async" width="600" height="600" />
     {p.tag && <span class="product__tag">{p.tag}</span>}
   </div>
   <div class="product__body">

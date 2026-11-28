@@ -1,5 +1,5 @@
 import { gsap, lenis, ScrollTrigger, SplitText } from './scroll';
-import type { Stage } from '../scene/stage';
+import type { Stage } from '../scene/pose';
 import { prefersReducedMotion, qsa } from '../lib/dom';
 
 export const playIntro = ({ pose }: Stage) => {
@@ -21,7 +21,7 @@ export const playIntro = ({ pose }: Stage) => {
     .from('.hero__lead, .hero__actions, .hero__facts, .site-nav', { y: 24, opacity: 0, stagger: 0.07, duration: 0.9, ease: 'expo.out' }, '<0.2');
 };
 
-export const choreographCake = ({ pose, mobile }: Stage) => {
+export const choreographCake = ({ pose, mobile }: Stage, setOnScreen: (onScreen: boolean) => void) => {
   const layerItems = qsa('.layers__item');
 
   gsap.to(pose, {
@@ -48,7 +48,10 @@ export const choreographCake = ({ pose, mobile }: Stage) => {
   });
   gsap.to('#scene', {
     autoAlpha: 0, ease: 'none',
-    scrollTrigger: { trigger: '#tienda', start: 'top 70%', end: 'top 20%', scrub: true },
+    scrollTrigger: {
+      trigger: '#tienda', start: 'top 70%', end: 'top 20%', scrub: true,
+      onLeave: () => setOnScreen(false), onEnterBack: () => setOnScreen(true),
+    },
   });
 };
 

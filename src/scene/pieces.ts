@@ -9,7 +9,7 @@ const castShadows = (object: THREE.Object3D) => {
 };
 
 export const createMacaron = (color: number | string, radius = 0.42) => {
-  const shell = new THREE.SphereGeometry(radius, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2);
+  const shell = new THREE.SphereGeometry(radius, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2);
   const material = macaronMaterial(color);
   const top = new THREE.Mesh(shell, material);
   top.scale.y = 0.55;
@@ -27,7 +27,7 @@ export const createMacaron = (color: number | string, radius = 0.42) => {
 };
 
 const cherryBody = (() => {
-  const geometry = new THREE.SphereGeometry(0.17, 40, 32);
+  const geometry = new THREE.SphereGeometry(0.17, 24, 16);
   const position = geometry.attributes.position as THREE.BufferAttribute;
   for (let i = 0; i < position.count; i++) {
     const y = position.getY(i);
