@@ -1,5 +1,7 @@
 # Nubelia · Pastelería artesanal
 
+**🌐 Ver sitio en vivo: [web-pasteleria-3d.vercel.app](https://web-pasteleria-3d.vercel.app)**
+
 Tienda web de pastelería con torta 3D interactiva, carrito de compras, "Arma tu torta" y programación de entregas con pedido por WhatsApp.
 
 > **Sitio de demostración.** Este proyecto es una web de portafolio para una pastelería ficticia. Los productos, precios, datos de contacto y pedidos son de ejemplo; ningún pedido se procesa de forma real.
