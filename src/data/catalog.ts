@@ -2,7 +2,7 @@ import type { Category, Product } from '../lib/types';
 
 export const categories: readonly Category[] = ['Tortas', 'Cupcakes', 'Macarons', 'Postres', 'Panadería', 'Galletas'];
 
-const photo = (id: string) => `/p/${id}.jpg`;
+const photo = (id: string) => `/p/${id}.webp`;
 
 export const products: readonly Product[] = [
   { id: 'torta-frambuesa', name: 'Torta Frambuesa & Vainilla', category: 'Tortas', price: 95, unit: '12 porciones', image: photo('1565958011703-44f9829ba187'), description: 'Bizcocho de vainilla, mascarpone y frambuesas frescas.', tag: 'La de la casa' },

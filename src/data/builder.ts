@@ -31,5 +31,5 @@ export const cakeBuilder = {
     { name: 'Mensaje escrito', price: 0 },
   ] satisfies PricedOption[],
 
-  image: '/p/1535141192574-5d4897c12636.jpg',
+  image: '/p/1535141192574-5d4897c12636.webp',
 };
